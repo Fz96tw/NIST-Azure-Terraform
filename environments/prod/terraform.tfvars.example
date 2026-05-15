@@ -1,0 +1,37 @@
+###############################################################################
+# environments/prod/terraform.tfvars — Example values for production
+# Copy to root directory and fill in real values before running:
+#   terraform plan -var-file="environments/prod/terraform.tfvars"
+###############################################################################
+
+subscription_id     = "00000000-0000-0000-0000-000000000000"  # Your subscription ID
+tenant_id           = "00000000-0000-0000-0000-000000000000"  # Your AAD tenant ID
+object_id           = "00000000-0000-0000-0000-000000000000"  # Your deploying principal
+
+resource_group_name = "nist-compliance-prod-rg"
+location            = "eastus"
+environment         = "prod"
+log_retention_days  = 90
+
+security_contact_email = "security@yourcompany.com"
+
+alert_email_receivers = [
+  {
+    name          = "SecurityOpsLead"
+    email_address = "secops-lead@yourcompany.com"
+  },
+  {
+    name          = "SecurityTeam"
+    email_address = "security-team@yourcompany.com"
+  }
+]
+
+# Object IDs of AAD users/groups to add to admin group
+admin_group_members = [
+  # "00000000-0000-0000-0000-000000000001",
+]
+
+# Object IDs of AAD users/groups to add to read-only group
+readonly_group_members = [
+  # "00000000-0000-0000-0000-000000000002",
+]

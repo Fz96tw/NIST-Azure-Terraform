@@ -1,6 +1,10 @@
 # Local .terraform directories
 .terraform/
 
+# contains session specific information, such as temporary credentials, which should not be shared
+environments/prod/terraform.tfvars
+
+
 # .tfstate files
 *.tfstate
 *.tfstate.*
